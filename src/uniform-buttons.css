@@ -145,15 +145,6 @@
   font-size: 12px;
 }
 
-/* Invoice deletion belongs to the same action group, not as a floating legacy control. */
-.shell .invoice-screen-actions .invoice-delete-action {
-  position: static;
-  inset: auto;
-  z-index: auto;
-  display: inline-flex;
-  margin: 0;
-}
-
 :root[data-theme="dark"] {
   --action-pale: #183d4d;
   --action-pale-hover: #214f61;

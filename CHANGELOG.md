@@ -2,6 +2,14 @@
 
 Every production push that changes application behavior must add a versioned entry here and update the version in `package.json`.
 
+## [0.27.7] - 2026-12-18
+
+### Fixed
+
+- Keep Delete invoice in the toolbar and align record action buttons across invoices, clients, tickets, subscriptions, and Core Assets.
+- Use consistent address typography in the Clients list and omit punctuation for missing address parts.
+- Show original invoice numbers for imported invoices while preserving internal record IDs.
+
 ## [0.27.6] - 2026-12-18
 
 ### Fixed

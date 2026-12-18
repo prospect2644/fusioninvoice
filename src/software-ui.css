@@ -373,8 +373,6 @@ button.software-invoice-row:nth-child(even),.software-items-table .software-item
 .client-screen-bar strong { color: #eef7fa; font-family: 'DM Sans',Arial,sans-serif; font-size: 17px; }
 .client-screen-bar .quiet { border: 1px solid #93adb8; border-radius: 999px; background: #f4f9fc; color: #173746; }
 .client-screen-actions { display: flex; align-items: center; gap: 8px; }
-.client-quick-action { border: 1px solid #59bce1; border-radius: 999px; padding: 9px 14px; background: #35a9d5; color: #082332; font-weight: 700; cursor: pointer; }
-.client-quick-action:hover { background: #62c3e6; }
 .client-record { max-width: 1500px; padding: 42px 38px 60px; }
 .client-record-hero { border: 1px solid #c9dbe4; border-radius: 28px; background: #f5fafc; box-shadow: 0 16px 38px #466d8014; }
 .client-record-avatar { background: #d4eef8; color: #0785b6; font-family: 'DM Sans',Arial,sans-serif; font-weight: 700; }
@@ -597,9 +595,6 @@ button.client-subscription-row:hover { background:#eaf4f8; }
 :root[data-theme="dark"] .chart:before { opacity: .32; filter: invert(1); }
 :root[data-theme="dark"] .invoice-paper { background: #fff; color: #203448; }
 :root[data-theme="dark"] .invoice-paper h1,:root[data-theme="dark"] .invoice-paper h2,:root[data-theme="dark"] .invoice-paper h3,:root[data-theme="dark"] .invoice-paper strong,:root[data-theme="dark"] .invoice-paper label { color: #203448; }
-.client-location small,.client-location b { display: block; }
-.client-location small { overflow: hidden; color: var(--kindred-muted); font-size: 9px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-.client-location b { margin-top: 3px; font-size: 10px; font-weight: 700; }
 
 /* Keep the active workspace title and actions visible while page content scrolls. */
 main>header { position: sticky; top: 0; z-index: 16; box-shadow: 0 7px 20px #082f4f24; }
@@ -1209,16 +1204,6 @@ aside { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scro
   }
 }
 
-.invoice-delete-action {
-  position: fixed;
-  z-index: 42;
-  top: 17px;
-  right: 390px;
-}
-
-@media (max-width: 1100px) {
-  .invoice-delete-action { position: static; margin: 12px 18px 0 auto; display: block; }
-}
 .ticket-taxonomy-setting {
   grid-column: 1 / -1;
 }

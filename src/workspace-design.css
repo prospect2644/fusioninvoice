@@ -154,10 +154,6 @@ html .shell :is(.invoice-screen-actions, .client-screen-actions, .ticket-screen-
   min-width: 0;
 }
 
-html .shell :is(.invoice-screen-actions, .client-screen-actions) > button {
-  flex: 0 0 auto;
-}
-
 html .shell .software-invoice-screen .invoice-screen-actions .quiet {
   background: var(--workspace-row);
   border-color: var(--workspace-line);
@@ -175,10 +171,27 @@ html .shell :is(.invoice-toolbar, .report-toolbar, .expense-toolbar) .invoice-fi
   gap: 8px;
 }
 
-html .shell :is(.primary, .quiet, .mini):not(.status),
+html .shell :is(.primary, .quiet, .mini, .invoice-delete-action):not(.status),
 html .subscription-detail-screen :is(.primary, .quiet) {
   border-radius: 9px;
   font: 650 .875rem/1.25 var(--workspace-font);
+}
+
+/* Use invoice action dimensions across record headers. Ticket actions
+   include wrapper elements for their individually mounted controls. */
+html .shell :is(.invoice-screen-actions, .client-screen-actions, .core-asset-record-actions) > button,
+html .shell .ticket-screen-bar > div:last-child > button,
+html .shell .ticket-screen-bar > div:last-child > span > button,
+html .subscription-detail-screen .subscription-detail-actions > button {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font: 650 .875rem/1.25 var(--workspace-font);
+  white-space: nowrap;
 }
 
 html .shell .primary, html .subscription-detail-screen .primary {
@@ -284,15 +297,23 @@ html .shell :is(input, select, textarea, button, a):focus-visible {
 }
 
 .shell .client-edit-form > .client-profile-fields { margin-bottom: 16px; }
-.shell .client-record-hero .client-postal-address {
+.shell .client-postal-address {
   display: grid;
   gap: 2px;
-  margin: 8px 0 0;
+  min-width: 0;
+  margin: 0;
   color: var(--workspace-muted);
   font: 400 1rem/1.5 var(--workspace-font);
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+
+.shell .client-record-hero .client-postal-address { margin-top: 8px; }
+.shell .client-list-row .client-postal-address {
+  font-size: var(--table-body-size);
+  text-align: start;
+}
+.shell .client-postal-address > span { font: inherit; color: inherit; }
 
 .shell .client-record-hero .client-hourly-rate {
   margin: 10px 0 0;
