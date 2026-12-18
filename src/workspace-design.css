@@ -1,14 +1,15 @@
-/* Shared visual system for the existing workspace layouts. */
+/* Workspace visual system. Feature styles supply layout and data-specific states. */
 :root {
+  --workspace-bar-height: 68px;
   --workspace-font: 'DM Sans', system-ui, sans-serif;
-  --workspace-canvas: #e7eff5;
-  --workspace-surface: #f8fbfd;
+  --workspace-canvas: #eef3f8;
+  --workspace-surface: #fff;
   --workspace-input: #fff;
-  --workspace-line: #bfd0dd;
+  --workspace-line: #cddbe7;
   --workspace-text: #122c40;
   --workspace-muted: #486477;
   --workspace-accent: #086f9d;
-  --workspace-radius: 16px;
+  --workspace-radius: 12px;
   --workspace-row: #edf5f9;
   --workspace-table-head: #e0edf5;
   --table-head: var(--workspace-table-head);
@@ -18,6 +19,9 @@
   --table-heading: var(--workspace-accent);
   --table-link: var(--workspace-accent);
   --table-text: var(--workspace-text);
+  --table-body-size: .9375rem;
+  --table-heading-size: .8125rem;
+  --table-secondary-size: .8125rem;
 }
 
 :root[data-theme="dark"] {
@@ -30,6 +34,13 @@
   --workspace-accent: #83d5fa;
   --workspace-row: #1b3042;
   --workspace-table-head: #21384b;
+  --table-head: var(--workspace-table-head);
+  --table-row: var(--workspace-surface);
+  --table-row-alt: var(--workspace-row);
+  --table-border: var(--workspace-line);
+  --table-heading: var(--workspace-accent);
+  --table-link: var(--workspace-accent);
+  --table-text: var(--workspace-text);
 }
 
 html .shell,
@@ -62,27 +73,169 @@ html .subscription-detail-screen :is(h1, h2, h3) {
   line-height: 1.2;
 }
 
-html .shell > main > header:first-child {
-  background: var(--workspace-surface);
-  border-color: var(--workspace-line);
+/* A directory stays mounted to preserve its filters, but leaves the layout
+   and accessibility tree while a record owns the workspace. */
+.shell > main[hidden] { display: none !important; }
+
+.shell .workspace-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--workspace-bar-height);
+  padding-block: 16px;
 }
 
-/* A record screen supplies its own sticky toolbar. Hide the list header behind it. */
-.shell:has(> .software-invoice-screen) > main > header:first-child,
-.shell:has(> .software-invoice-screen) > .mobile-app-header {
-  visibility: hidden;
+.shell .workspace-page-heading h1 {
+  margin: 0;
+  color: var(--workspace-text);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
 }
 
-html .shell .software-invoice-screen .invoice-screen-bar {
+.shell > main :is(.invoice-index, .items-index, .subscriptions-index, .payments-index,
+  .expenses-index, .tasks-index, .tickets-index, .contacts-index, .directory-page, .taxes-index) {
+  padding-top: 0;
+}
+
+.shell > main :is(.invoice-index, .items-index, .subscriptions-index, .payments-index,
+  .expenses-index, .tasks-index, .tickets-index, .contacts-index, .directory-page, .taxes-index) > .index-heading {
+  display: none;
+}
+
+/* Keep record-level sheets under dialogs, and the page toolbar in its own scroll surface. */
+html .shell > :is(.software-invoice-screen, .client-screen, .ticket-screen, .core-asset-screen) {
+  z-index: 24;
+  isolation: isolate;
+}
+
+html .shell :is(.invoice-screen-bar, .client-screen-bar, .ticket-screen-bar, .core-asset-screen-bar),
+html .subscription-detail-screen > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  min-height: var(--workspace-bar-height);
+  height: auto;
+  padding: 12px clamp(16px, 3vw, 32px);
   background: var(--workspace-surface);
   color: var(--workspace-text);
-  border-color: var(--workspace-line);
+  border: 0;
+  border-bottom: 1px solid var(--workspace-line);
+  box-shadow: none;
+}
+
+html .shell :is(.invoice-screen-bar, .client-screen-bar, .ticket-screen-bar, .core-asset-screen-bar) strong,
+html .subscription-detail-screen > header h1 {
+  color: var(--workspace-text);
+  font: 700 1.125rem/1.35 var(--workspace-font);
+  overflow-wrap: anywhere;
+}
+
+html .shell .software-invoice-title b {
+  background: var(--workspace-row);
+  color: var(--workspace-text);
+}
+
+html .shell .software-invoice-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html .shell :is(.invoice-screen-bar, .client-screen-bar, .ticket-screen-bar, .core-asset-screen-bar)
+  > div:first-child { min-width: 0; }
+
+html .shell :is(.invoice-screen-actions, .client-screen-actions, .ticket-screen-bar > div:last-child,
+  .core-asset-record-actions), html .subscription-detail-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+html .shell :is(.invoice-screen-actions, .client-screen-actions) > button {
+  flex: 0 0 auto;
 }
 
 html .shell .software-invoice-screen .invoice-screen-actions .quiet {
   background: var(--workspace-row);
   border-color: var(--workspace-line);
   color: var(--workspace-text);
+}
+
+html .shell :is(.invoice-toolbar, .report-toolbar, .expense-toolbar) {
+  background: var(--workspace-surface);
+  border-color: var(--workspace-line);
+  gap: 12px;
+}
+
+html .shell :is(.invoice-toolbar, .report-toolbar, .expense-toolbar) .invoice-filters {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html .shell :is(.primary, .quiet, .mini):not(.status),
+html .subscription-detail-screen :is(.primary, .quiet) {
+  border-radius: 9px;
+  font: 650 .875rem/1.25 var(--workspace-font);
+}
+
+html .shell .primary, html .subscription-detail-screen .primary {
+  border-color: #07668f;
+  background: #07668f;
+  color: #fff;
+  box-shadow: none;
+}
+
+html .shell .quiet, html .subscription-detail-screen .quiet {
+  border-color: var(--workspace-line);
+  background: var(--workspace-row);
+  color: var(--workspace-text);
+}
+
+html .shell .primary:hover:not(:disabled) { background: #085574; }
+html .shell .quiet:hover:not(:disabled) { border-color: var(--workspace-accent); }
+
+html .shell .invoice-breadcrumb { display: none; }
+
+@media (min-width: 768px) {
+  html .shell > aside {
+    height: 100vh;
+    height: 100dvh;
+    background: #0d283a;
+  }
+  html .shell > aside nav { flex: 1 1 auto; }
+  html .shell > aside nav > button {
+    border-radius: 8px;
+    font: 600 .9375rem/1.3 var(--workspace-font);
+  }
+  html .shell > aside nav > button.active {
+    background: #16465c !important;
+    color: #edfaff !important;
+    box-shadow: none;
+  }
+  html .shell > aside nav > button.active i { color: #87d9f5; }
+}
+
+@media print {
+  .shell .workspace-page-heading,
+  .shell .mobile-app-header,
+  .shell .mobile-tab-bar { display: none; }
+}
+
+@media (max-width: 767px) {
+  .shell .workspace-page-heading { display: none; }
+  .shell .mobile-app-header {
+    background: var(--workspace-surface);
+    border-color: var(--workspace-line);
+  }
+  .shell .mobile-app-header strong { color: var(--workspace-text); }
+  .shell .mobile-app-header .primary { margin-inline-start: auto; flex: 0 0 auto; }
+  html .shell :is(.invoice-screen-bar, .client-screen-bar, .ticket-screen-bar, .core-asset-screen-bar) {
+    align-items: flex-start;
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
 }
 
 html .shell :is(.creation-form, .modal, .asset-modal, .invoice-options, .ticket-entry-form, .invoice-toolbar, .report-controls) label,

@@ -2,6 +2,16 @@
 
 Every production push that changes application behavior must add a versioned entry here and update the version in `package.json`.
 
+## [0.27.6] - 2026-12-18
+
+### Fixed
+
+- Remove directory and mobile headers from the visible layout when a record is open, keeping invoice actions accessible.
+
+### Changed
+
+- Replace sticky directory banners with in-flow headings and unify record toolbars, navigation, and workspace styling.
+
 ## [0.27.5] - 2026-12-18
 
 ### Fixed

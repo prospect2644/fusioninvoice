@@ -25,8 +25,6 @@ import './creation-pages.css';
 import './font-scale.css';
 import './core-asset-create-workflow.css';
 import './uniform-sidebar.css';
-import './uniform-record-headers.css';
-import './uniform-page-titles.css';
 import './uniform-tables.css';
 import './uniform-buttons.css';
 import './workspace-design.css';
@@ -212,13 +210,25 @@ function App() {
   const createForPage=()=>{if(page==='Estimates')return setInvoiceScreen({mode:'create',documentType:'estimate'});setModal(page==='Clients'?'client':page==='Items'?'item':page==='Subscriptions'?'subscription':page==='Payments'?'payment':page==='Expenses'?'expense':page==='Tickets'?'ticket':page==='Tasks'?'task':'invoice')};
   if(!data)return <div className="loading"><div className="loading-brand"><img src="/kindred-innovia-logo.svg" alt="Kindred Innovia"/><span>Kindred Innovia</span><small>Careful technology</small></div><div className="loading-progress" aria-hidden="true"><i/></div><p>Preparing your workspace…</p></div>;
   if(data.error)return <div className="auth-error"><p>Protected workspace</p><h1>We could not open your workspace.</h1><span>{data.error}</span><button className="retry" onClick={()=>{setData(null);load().catch(e=>setData({error:e.message}))}}>Retry connection</button></div>;
+  const recordViewOpen = Boolean(invoiceScreen || clientScreen || ticketScreen || coreAssetScreen ||
+    modal === 'invoice' || modal === 'estimate');
   return <div className={`shell ${collapsed?'collapsed':''}`}>
     <aside><div className="brand"><img className="brand-logo" src="/kindred-innovia-logo.svg" alt="Kindred Innovia"/><div className="brand-copy"><strong>Kindred Innovia</strong><span>Careful technology</span><small>Invoice CRM · v{__APP_VERSION__}</small></div><button className="collapse" onClick={toggleNav} aria-label={collapsed?'Expand menu':'Collapse menu'} title={collapsed?'Expand menu':'Collapse menu'}>{collapsed?'›':'‹'}</button></div>
       <nav>{menuItems.map(item=><React.Fragment key={item}><button title={item} aria-label={item} className={page===item||item==='Payments'&&page==='Taxes'?'active':''} onClick={()=>navigate(item)}><i><AppMenuIcon name={item}/></i><span>{item}</span>{(item==='Payments'||item==='Reports')&&<b className="submenu-chevron">⌄</b>}</button>{item==='Payments'&&['Payments','Taxes'].includes(page)&&<div className="report-submenu payment-submenu"><button className={page==='Taxes'?'active':''} onClick={()=>navigate('Taxes')}><i aria-hidden="true"/><span>Taxes</span></button></div>}{item==='Reports'&&page==='Reports'&&<div className="report-submenu">{reportSections.map(report=><button key={report.slug} className={reportSection===report.slug?'active':''} onClick={()=>openReport(report.slug)}><i aria-hidden="true"/><span>{report.label}</span></button>)}</div>}</React.Fragment>)}</nav>
       <div className="aside-note"><small>Careful systems</small><p>Your financial work, held clearly and securely.</p><span>Protected by Zero Trust</span></div>
     </aside>
-    <header className="mobile-app-header"><img src="/kindred-innovia-logo.svg" alt=""/><div><small>Kindred Invoice</small><strong>{invoiceScreen?.invoice?.id||ticketScreen?.id||clientScreen?.name||page}</strong></div></header>
-    <main className={`page-${page.toLowerCase().replace(/\s+/g,'-')}`}><header><div><small>Kindred Invoice</small><h1>{page}</h1></div><div className="header-actions">{!['Dashboard','Contacts','Core Assets','Invoices','Items','Subscriptions','Payments','Taxes','Expenses','Tickets','Tasks','Reports','Settings'].includes(page)&&<button className="primary" onClick={createForPage}>＋ New {page.slice(0,-1).toLowerCase()}</button>}</div></header>
+    {!recordViewOpen&&<header className="mobile-app-header">
+      <img src="/kindred-innovia-logo.svg" alt=""/>
+      <strong>{page}</strong>
+      {['Clients','Estimates'].includes(page)&&<button className="primary" onClick={createForPage}>＋ New</button>}
+    </header>}
+    <main className={`page-${page.toLowerCase().replace(/\s+/g,'-')}`} hidden={recordViewOpen} inert={recordViewOpen}>
+      <div className="workspace-page-heading">
+        <h1>{page}</h1>
+        {['Clients','Estimates'].includes(page)&&<button className="primary" onClick={createForPage}>
+          ＋ New {page==='Clients'?'client':'estimate'}
+        </button>}
+      </div>
       {page==='Dashboard'?<Dashboard data={data} go={navigate} openInvoice={openInvoice} openClient={openClient}/>:page==='Clients'?<Clients data={data} open={openClient}/>:page==='Contacts'?<Contacts data={data} reload={load} openClient={openClient}/>:page==='Core Assets'?<CoreAssetsDirectory data={data} reload={load} openClient={openClient} openRecord={openCoreAsset}/>:page==='Invoices'?<Invoices data={data} create={()=>setModal('invoice')} open={openInvoice} openClient={openClient}/>:page==='Estimates'?<Estimates data={data} reload={load} open={openEstimate} openClient={openClient} openInvoice={openInvoice}/>:page==='Items'?<Items data={data} create={()=>setModal('item')}/>:page==='Subscriptions'?<Subscriptions data={data} create={()=>setModal('subscription')} reload={load} openClient={openClient} openTicket={openTicket}/>:page==='Payments'?<Payments data={data} create={()=>setModal('payment')} reload={load} openInvoice={openInvoice} openClient={openClient}/>:page==='Taxes'?<Taxes data={data}/>:page==='Expenses'?<Expenses data={data} create={()=>setModal('expense')} openClient={openClient} openTicket={openTicket}/>:page==='Tickets'?<Tickets data={data} create={()=>setModal('ticket')} open={openTicket} openClient={openClient}/>:page==='Tasks'?<Tasks data={data} create={()=>setModal('task')} openClient={openClient} openInvoice={openInvoice} openTicket={openTicket}/>:page==='Reports'?<Reports data={data} section={reportSection}/>:page==='Documentation'?<Documentation data={data} reload={load}/>:<Settings theme={theme} setTheme={setTheme} data={data} reload={load}/>} </main>
     {modal&&modal!=='invoice'&&modal!=='estimate'&&<Modal config={typeof modal==='string'?{type:modal}:modal} data={data} close={()=>setModal(null)} saved={async()=>{setModal(null);const next=await load();if(invoiceScreen?.documentType!=='estimate'&&invoiceScreen?.invoice?.id){const refreshed=next.invoices.find(item=>item.id===invoiceScreen.invoice.id);if(refreshed)setInvoiceScreen(current=>current?{...current,invoice:refreshed}:current)}}}/>}
     {(invoiceScreen||modal==='invoice'||modal==='estimate')&&<InvoiceScreen documentType={invoiceScreen?.documentType||(modal==='estimate'?'estimate':'invoice')} mode={invoiceScreen?.mode||'create'} invoice={invoiceScreen?.invoice} defaultClientId={invoiceScreen?.clientId} data={data} refresh={load} onDirty={setUnsaved} close={()=>{setUnsaved(false);setInvoiceScreen(null);setModal(null)}} reload={async(id,documentType)=>{const next=await load();setUnsaved(false);setModal(null);if(documentType==='invoice'){const saved=next.invoices.find(item=>item.id===id);setInvoiceScreen(saved?{mode:'preview',documentType:'invoice',invoice:saved}:null)}else setInvoiceScreen(null)}} recordPayment={invoiceId=>setModal({type:'payment',invoiceId})} openClient={selected=>{setUnsaved(false);setModal(null);openClient(selected)}}/>}
