@@ -1,0 +1,153 @@
+/* Shared visual system for the existing workspace layouts. */
+:root {
+  --workspace-font: 'DM Sans', system-ui, sans-serif;
+  --workspace-canvas: #e7eff5;
+  --workspace-surface: #f8fbfd;
+  --workspace-input: #fff;
+  --workspace-line: #bfd0dd;
+  --workspace-text: #122c40;
+  --workspace-muted: #486477;
+  --workspace-accent: #086f9d;
+  --workspace-radius: 16px;
+  --workspace-row: #edf5f9;
+  --workspace-table-head: #e0edf5;
+  --table-head: var(--workspace-table-head);
+  --table-row: var(--workspace-surface);
+  --table-row-alt: var(--workspace-row);
+  --table-border: var(--workspace-line);
+  --table-heading: var(--workspace-accent);
+  --table-link: var(--workspace-accent);
+  --table-text: var(--workspace-text);
+}
+
+:root[data-theme="dark"] {
+  --workspace-canvas: #101d2b;
+  --workspace-surface: #182a3b;
+  --workspace-input: #142331;
+  --workspace-line: #3a5264;
+  --workspace-text: #edf5fa;
+  --workspace-muted: #b2cad9;
+  --workspace-accent: #83d5fa;
+  --workspace-row: #1b3042;
+  --workspace-table-head: #21384b;
+}
+
+html .shell,
+html .subscription-detail-screen {
+  font-family: var(--workspace-font);
+  color: var(--workspace-text);
+}
+
+html .shell > main,
+html .shell :is(.client-screen, .ticket-screen, .software-invoice-screen, .core-asset-screen),
+html .subscription-detail-screen {
+  background: var(--workspace-canvas);
+}
+
+html .shell :is(.panel, .client-list, .client-record-panel, .client-record-hero,
+  .ticket-panel, .software-edit-panel, .core-asset-record-panel, .app-confirm, .asset-modal),
+html .subscription-detail-screen .panel {
+  background: var(--workspace-surface);
+  color: var(--workspace-text);
+  border-color: var(--workspace-line);
+  border-radius: var(--workspace-radius);
+}
+
+html .shell :is(main, .client-screen, .ticket-screen, .software-invoice-screen, .core-asset-screen, .creation-screen)
+  :is(h1, h2, h3),
+html .subscription-detail-screen :is(h1, h2, h3) {
+  font-family: var(--workspace-font);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+html .shell > main > header:first-child {
+  background: var(--workspace-surface);
+  border-color: var(--workspace-line);
+}
+
+/* A record screen supplies its own sticky toolbar. Hide the list header behind it. */
+.shell:has(> .software-invoice-screen) > main > header:first-child,
+.shell:has(> .software-invoice-screen) > .mobile-app-header {
+  visibility: hidden;
+}
+
+html .shell .software-invoice-screen .invoice-screen-bar {
+  background: var(--workspace-surface);
+  color: var(--workspace-text);
+  border-color: var(--workspace-line);
+}
+
+html .shell .software-invoice-screen .invoice-screen-actions .quiet {
+  background: var(--workspace-row);
+  border-color: var(--workspace-line);
+  color: var(--workspace-text);
+}
+
+html .shell :is(.creation-form, .modal, .asset-modal, .invoice-options, .ticket-entry-form, .invoice-toolbar, .report-controls) label,
+.shell .client-profile-fields label {
+  color: var(--workspace-text);
+  font: 650 .875rem/1.4 var(--workspace-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html .shell :is(.creation-form, .modal, .asset-modal, .invoice-options, .ticket-entry-form, .invoice-toolbar, .report-controls)
+  :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea):not(.status, .inline-status-select),
+html .shell .client-profile-fields input {
+  min-height: 44px;
+  border: 1px solid var(--workspace-line);
+  border-radius: 10px;
+  background: var(--workspace-input);
+  color: var(--workspace-text);
+  font: 400 .9375rem/1.45 var(--workspace-font);
+  letter-spacing: 0;
+}
+
+html .shell :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--workspace-accent);
+  outline-offset: 2px;
+}
+
+.shell .client-profile-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+  width: 100%;
+  min-width: 0;
+}
+
+.shell .creation-form > .client-profile-fields { grid-column: 1; padding-inline: 8px; }
+.shell .client-profile-fields > .field-wide { grid-column: 1 / -1; }
+.shell .client-profile-fields label { display: grid; gap: 6px; min-width: 0; margin: 0; }
+.shell .client-profile-fields input { width: 100%; padding: 9px 12px; }
+.shell .client-profile-fields label small {
+  margin-inline-start: 6px;
+  color: var(--workspace-muted);
+  font: 400 .8125rem/1.4 var(--workspace-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.shell .client-edit-form > .client-profile-fields { margin-bottom: 16px; }
+.shell .client-record-hero .client-postal-address {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 0;
+  color: var(--workspace-muted);
+  font: 400 1rem/1.5 var(--workspace-font);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.shell .client-record-hero .client-hourly-rate {
+  margin: 10px 0 0;
+  color: var(--workspace-text);
+  font: 650 .9375rem/1.45 var(--workspace-font);
+}
+
+@media (max-width: 520px) {
+  .shell .client-profile-fields { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  html .shell .client-profile-fields input { font-size: 1rem; }
+}

@@ -2,6 +2,18 @@
 
 Every production push that changes application behavior must add a versioned entry here and update the version in `package.json`.
 
+## [0.27.5] - 2026-12-18
+
+### Fixed
+
+- Open invoices and subscriptions on All dates so historical invoices and future billing dates remain visible.
+- Pass the selected client directly when opening a directory from the client record.
+- Keep the detail toolbar visible when an invoice is open.
+
+### Changed
+
+- Share client address fields between create and edit forms, and standardize workspace colors, typography, and form controls.
+
 ## [0.27.4] - 2026-08-14
 
 ### Added
